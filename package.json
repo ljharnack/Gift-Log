@@ -1,0 +1,14 @@
+{
+  "name": "gift-log",
+  "version": "1.0.0",
+  "description": "A shared gift log that reads photos and drafts personal thank-you notes",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}

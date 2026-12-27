@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gift log</title>
+    <meta name="description" content="Log baby shower gifts and draft thank-you notes." />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <h1>Gift log</h1>
+        <p id="sum">Loading your gifts…</p>
+        <nav role="tablist">
+          <button role="tab" id="t-add" data-tab="add">Add gift</button
+          ><button role="tab" id="t-gifts" data-tab="gifts">Gifts</button
+          ><button role="tab" id="t-setup" data-tab="setup">Setup</button>
+        </nav>
+      </div>
+    </header>
+    <main class="in">
+      <p id="warn" class="bad" role="alert" hidden></p>
+
+      <section id="add" class="stackv">
+        <div>
+          <h2>Tell me about the gift</h2>
+          <p class="mute">
+            Say who it's from, what it is, and one personal detail for the thank-you note.
+          </p>
+        </div>
+        <div>
+          <label for="said" class="sr">Describe the gift</label
+          ><textarea
+            id="said"
+            placeholder="From Aunt Carol, a blue knit blanket. She made it herself."
+          ></textarea>
+          <p class="mute" id="mictip" style="margin-top: 6px">
+            On a phone, tap the microphone on your keyboard to speak.
+          </p>
+        </div>
+        <div class="shots" id="shots"></div>
+        <div class="row">
+          <button id="mic" type="button" hidden>
+            <svg viewBox="0 0 24 24">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg
+            ><span>Speak</span>
+          </button>
+          <label class="btn" id="photobtn"
+            ><svg viewBox="0 0 24 24">
+              <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+              <circle cx="12" cy="13" r="3.5" /></svg
+            >Add photo<input id="photo-file" class="sr" type="file" accept="image/*" multiple
+          /></label>
+          <button id="fill" class="go" type="button">Fill in the details</button>
+          <button id="stop" type="button" hidden>Stop</button>
+          <button id="hand" class="txt" type="button">Type it in myself</button>
+        </div>
+        <p id="busy" class="mute" role="status" hidden></p>
+        <form id="form" class="stackv" hidden>
+          <div id="check" role="status"></div>
+          <div id="f-fields" class="stackv"></div>
+          <div>
+            <label for="f-also">Group gift? Add the other givers, one per line</label
+            ><textarea
+              id="f-also"
+              rows="2"
+              placeholder="Leave blank if it's from one person or family"
+            ></textarea>
+            <p class="mute" style="margin-top: 6px">
+              Each person gets their own entry and thank-you note.
+            </p>
+          </div>
+          <div class="row">
+            <button class="go" id="save">Save gift</button
+            ><button type="button" id="clear">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="gifts" class="stackv" hidden>
+        <div class="chips" id="chips"></div>
+        <div>
+          <label for="q" class="sr">Search gifts</label
+          ><input id="q" type="search" placeholder="Search by name or gift" />
+        </div>
+        <div class="list" id="glist"></div>
+      </section>
+
+      <section id="setup" class="stackv" style="gap: 34px" hidden>
+        <div class="stackv">
+          <div>
+            <h2>Thank-you notes</h2>
+            <p class="mute">Used for every draft.</p>
+          </div>
+          <div>
+            <label for="s-sign">Sign notes from</label
+            ><input id="s-sign" placeholder="The parents' names" autocomplete="off" />
+          </div>
+          <div>
+            <label for="s-voice">A note that sounds like her (optional)</label
+            ><textarea
+              id="s-voice"
+              rows="4"
+              placeholder="Paste a short thank-you or message she has written, and drafts will match her style."
+            ></textarea>
+          </div>
+          <div class="row"><button id="s-save" class="go" type="button">Save</button></div>
+        </div>
+        <div class="stackv">
+          <div>
+            <h2>Guest list</h2>
+            <p class="mute">Emails and addresses here fill in by themselves when you log a gift.</p>
+          </div>
+          <div class="list" id="plist"></div>
+          <div class="row"><button id="p-add" type="button">Add a guest</button></div>
+          <div>
+            <label for="p-paste">Paste several guests</label
+            ><textarea
+              id="p-paste"
+              rows="4"
+              placeholder="One per line: name, email, address. You can also paste rows copied from a spreadsheet."
+            ></textarea>
+          </div>
+          <div class="row"><button id="p-import" type="button">Add these guests</button></div>
+        </div>
+        <div class="stackv">
+          <div>
+            <h2>Download</h2>
+            <p class="mute">Every gift, contact and note in one spreadsheet file.</p>
+          </div>
+          <div class="row"><button id="dl" type="button">Download spreadsheet (CSV)</button></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="gd" aria-labelledby="gd-t">
+      <div class="dh">
+        <h2 id="gd-t"></h2>
+        <button id="gd-x" class="go" type="button">Done</button>
+      </div>
+      <div class="db stackv">
+        <div class="shots" id="gd-pics"></div>
+        <div>
+          <label for="note">Thank-you note</label
+          ><textarea id="note" placeholder="Write a draft, then make it sound like you."></textarea>
+          <p class="mute" id="noteinfo" role="status" style="margin-top: 6px"></p>
+        </div>
+        <div class="row">
+          <button id="n-draft" class="go" type="button">Write a draft</button
+          ><button id="n-stop" type="button" hidden>Stop</button
+          ><button id="n-back" type="button" hidden>Bring back the last one</button
+          ><button id="n-copy" type="button">Copy note</button
+          ><button id="n-sent" type="button">Mark as sent</button>
+        </div>
+        <h3 style="border-top: 1px solid var(--line); padding-top: 20px">Gift details</h3>
+        <div id="e-fields" class="stackv"></div>
+        <div class="row">
+          <button id="g-del" class="txt" type="button" style="color: var(--bad)">
+            Delete this gift
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="pd" aria-labelledby="pd-t">
+      <div class="dh">
+        <h2 id="pd-t">Guest</h2>
+        <button id="pd-x" type="button">Cancel</button>
+      </div>
+      <form class="db stackv" id="pform">
+        <div><label for="p-name">Name</label><input id="p-name" required autocomplete="off" /></div>
+        <div>
+          <label for="p-email">Email</label><input id="p-email" type="email" autocomplete="off" />
+        </div>
+        <div>
+          <label for="p-addr">Mailing address</label><textarea id="p-addr" rows="3"></textarea>
+        </div>
+        <div class="row">
+          <button class="go">Save guest</button
+          ><button id="p-del" class="txt" type="button" style="color: var(--bad)">Delete</button>
+        </div>
+      </form>
+    </dialog>
+    <datalist id="names"></datalist>
+    <div id="toast" role="status" hidden>
+      <span></span><button type="button" hidden>Undo</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
